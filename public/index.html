@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>MainClub | Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        body { background: #050505; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .bg-gradient {
+            background: radial-gradient(circle at 50% -20%, #3b0a0a 0%, #050505 70%),
+                        radial-gradient(circle at 0% 100%, #0a1a3b 0%, #050505 50%);
+            min-height: 100vh;
+        }
+        .glass { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); }
+        .nav-link { cursor: pointer; transition: 0.3s; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: #666; }
+        .nav-link.active { color: #ff4b2b; }
+        .grad-text { background: linear-gradient(90deg, #ff4b2b, #4facfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-gradient">
+
+    <nav class="fixed w-full z-50 py-6 px-8 border-b border-white/5 bg-black/50 backdrop-blur-lg flex justify-between items-center">
+        <div class="text-2xl font-extrabold tracking-tighter uppercase">Main<span class="text-red-500">Club</span></div>
+        <div class="flex space-x-8">
+            <span onclick="showPage('home')" id="link-home" class="nav-link active">Главная</span>
+            <span onclick="showPage('projects')" id="link-projects" class="nav-link">Проекты</span>
+            <span onclick="showPage('posts')" id="link-posts" class="nav-link">Посты</span>
+            <span onclick="showPage('chat')" id="link-chat" class="nav-link">Чат</span>
+            <span onclick="showPage('account')" id="link-account" class="nav-link">Аккаунт</span>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-6 max-w-7xl mx-auto">
+        
+        <section id="page-home" class="page-content">
+            <div class="text-center py-20">
+                <h1 class="text-7xl font-extrabold mb-6">Создаем <span class="grad-text">Цифровой Хаос</span> в порядок</h1>
+                <p class="text-gray-400 text-xl max-w-3xl mx-auto mb-10">Добро пожаловать в хаб инноваций MainClub. Мы занимаемся разработкой ПО, которое меняет правила игры.</p>
+                <button onclick="showPage('projects')" class="bg-gradient-to-r from-red-600 to-red-500 px-10 py-4 rounded-full font-bold text-lg hover:scale-105 transition shadow-lg shadow-red-600/20">Смотреть проекты</button>
+            </div>
+        </section>
+
+        <section id="page-projects" class="page-content hidden">
+            <h2 class="text-4xl font-bold mb-12 italic">Наши разработки</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass p-8 rounded-3xl border-l-4 border-red-500">
+                    <h3 class="text-2xl font-bold text-red-500 mb-4">LiteOS</h3>
+                    <p class="text-gray-400 mb-6">Серверная ОС нового поколения. Максимальная производительность при 0% лишнего кода.</p>
+                    <span class="px-3 py-1 bg-red-500/10 text-red-400 text-xs rounded-full border border-red-500/20">Alpha v0.1</span>
+                </div>
+                <div class="glass p-8 rounded-3xl border-l-4 border-blue-500">
+                    <h3 class="text-2xl font-bold text-blue-500 mb-4">Clouder</h3>
+                    <p class="text-gray-400 mb-6">Язык программирования с синтаксисом Rust, оптимизированный под Cloud-Native задачи.</p>
+                    <span class="px-3 py-1 bg-blue-500/10 text-blue-400 text-xs rounded-full border border-blue-500/20">Beta</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-posts" class="page-content hidden">
+            <div id="dev-panel" class="hidden glass p-6 rounded-2xl mb-8">
+                <input type="text" id="post-title" placeholder="Заголовок" class="w-full bg-white/5 p-3 rounded-xl mb-3 outline-none border border-white/10">
+                <textarea id="post-content" placeholder="Текст..." class="w-full bg-white/5 p-3 rounded-xl mb-3 outline-none border border-white/10"></textarea>
+                <button onclick="createPost()" class="bg-red-600 px-6 py-2 rounded-xl font-bold">Опубликовать</button>
+            </div>
+            <div id="news-feed" class="space-y-6"></div>
+        </section>
+
+        <section id="page-chat" class="page-content hidden">
+            <div class="glass h-[500px] rounded-3xl flex flex-col p-6 max-w-2xl mx-auto">
+                <div id="chat-box" class="flex-1 overflow-y-auto space-y-4 pr-2"></div>
+                <div class="mt-4 flex gap-2">
+                    <input type="text" id="chat-msg" placeholder="Сообщение..." class="flex-1 bg-white/5 p-4 rounded-xl outline-none border border-white/10">
+                    <button onclick="sendMsg()" class="bg-blue-600 px-6 rounded-xl font-bold">></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-account" class="page-content hidden">
+            <div id="auth-ui" class="max-w-md mx-auto glass p-10 rounded-[2.5rem]">
+                <div id="login-box">
+                    <h2 class="text-3xl font-bold mb-8">Вход</h2>
+                    <input type="text" id="u-login" placeholder="Логин" class="w-full p-4 rounded-xl mb-4 bg-white/5 border border-white/10 outline-none">
+                    <input type="password" id="u-pass" placeholder="Пароль" class="w-full p-4 rounded-xl mb-6 bg-white/5 border border-white/10 outline-none">
+                    <button onclick="auth('login')" class="w-full bg-red-600 py-4 rounded-xl font-bold">Войти</button>
+                    <p onclick="toggleAuth(true)" class="text-center mt-6 text-sm text-gray-500 cursor-pointer">Регистрация</p>
+                </div>
+                <div id="reg-box" class="hidden">
+                    <h2 class="text-3xl font-bold mb-8 text-blue-500">Регистрация</h2>
+                    <input type="text" id="r-login" placeholder="Логин" class="w-full p-4 rounded-xl mb-4 bg-white/5 border border-white/10 outline-none">
+                    <input type="password" id="r-pass" placeholder="Пароль" class="w-full p-4 rounded-xl mb-6 bg-white/5 border border-white/10 outline-none">
+                    <button onclick="auth('register')" class="w-full bg-blue-600 py-4 rounded-xl font-bold">Создать ID</button>
+                    <p onclick="toggleAuth(false)" class="text-center mt-6 text-sm text-gray-500 cursor-pointer">Есть аккаунт?</p>
+                </div>
+            </div>
+
+            <div id="profile-box" class="hidden text-center">
+                <div class="w-24 h-24 bg-gradient-to-tr from-red-600 to-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center text-4xl font-bold shadow-xl shadow-red-600/20">
+                    <span id="p-letter">M</span>
+                </div>
+                <h2 class="text-4xl font-bold mb-2 uppercase">Привет, <span id="p-name" class="text-red-500">User</span>!</h2>
+                <p id="p-status" class="text-gray-400 mb-10">Статус: Загрузка...</p>
+                
+                <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto">
+                    <div class="glass p-4 rounded-2xl">
+                        <div class="text-[10px] text-gray-500 uppercase">Ранг</div>
+                        <div class="text-xl font-bold text-blue-400">Beta</div>
+                    </div>
+                    <div class="glass p-4 rounded-2xl">
+                        <div class="text-[10px] text-gray-500 uppercase">Доступ</div>
+                        <div id="p-access" class="text-xl font-bold">User</div>
+                    </div>
+                </div>
+                <button onclick="logout()" class="mt-12 text-gray-500 hover:text-red-500 transition underline">Выйти из системы</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let user = JSON.parse(localStorage.getItem('mc_session'));
+
+        function showPage(id) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.getElementById('page-' + id).classList.remove('hidden');
+            document.getElementById('link-' + id).classList.add('active');
+            if(id === 'posts') loadPosts();
+            if(id === 'chat') loadChat();
+        }
+
+        function toggleAuth(isReg) {
+            document.getElementById('login-box').classList.toggle('hidden', isReg);
+            document.getElementById('reg-box').classList.toggle('hidden', !isReg);
+        }
+
+        async function auth(type) {
+            const u = document.getElementById(type === 'login' ? 'u-login' : 'r-login').value;
+            const p = document.getElementById(type === 'login' ? 'u-pass' : 'r-pass').value;
+            const res = await fetch('/api/'+type, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({username:u, password:p}) });
+            const data = await res.json();
+            if(data.success) {
+                if(type === 'register') { alert("Готово! Войдите."); toggleAuth(false); }
+                else { localStorage.setItem('mc_session', JSON.stringify(data.user)); location.reload(); }
+            } else alert(data.error);
+        }
+
+        async function loadPosts() {
+            const res = await fetch('/api/posts');
+            const posts = await res.json();
+            document.getElementById('news-feed').innerHTML = posts.map(p => `
+                <div class="glass p-6 rounded-2xl border-l-2 border-red-500">
+                    <span class="text-[10px] text-red-500 font-bold uppercase">${p.date}</span>
+                    <h3 class="text-xl font-bold mt-2">${p.title}</h3>
+                    <p class="text-gray-400 mt-2 text-sm">${p.content}</p>
+                </div>
+            `).join('');
+        }
+
+        async function createPost() {
+            const title = document.getElementById('post-title').value;
+            const content = document.getElementById('post-content').value;
+            await fetch('/api/posts', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ author: user.username, title, content, status: user.status }) });
+            location.reload();
+        }
+
+        async function sendMsg() {
+            const text = document.getElementById('chat-msg').value;
+            if(!user || !text) return;
+            await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ user: user.username, text }) });
+            document.getElementById('chat-msg').value = '';
+            loadChat();
+        }
+
+        async function loadChat() {
+            const res = await fetch('/api/chat');
+            const msgs = await res.json();
+            const box = document.getElementById('chat-box');
+            box.innerHTML = msgs.map(m => `
+                <div class="glass p-3 rounded-xl max-w-[80%] ${m.user === user?.username ? 'ml-auto border-r-2 border-red-500' : 'border-l-2 border-blue-500'}">
+                    <div class="text-[9px] font-bold text-gray-500">${m.user}</div>
+                    <div class="text-sm">${m.text}</div>
+                </div>
+            `).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function renderAccount() {
+            if(user) {
+                document.getElementById('auth-ui').classList.add('hidden');
+                document.getElementById('profile-box').classList.remove('hidden');
+                document.getElementById('p-name').innerText = user.username;
+                document.getElementById('p-letter').innerText = user.username[0].toUpperCase();
+                document.getElementById('p-status').innerText = user.status === 'Developer' ? 'Разработчик MainClub' : 'Участник сообщества';
+                document.getElementById('p-access').innerText = user.status;
+                if(user.status === 'Developer') {
+                    document.getElementById('dev-panel').classList.remove('hidden');
+                    document.getElementById('p-access').classList.add('text-blue-400');
+                }
+            }
+        }
+
+        function logout() { localStorage.removeItem('mc_session'); location.reload(); }
+        renderAccount();
+        setInterval(() => { if(!document.getElementById('page-chat').classList.contains('hidden')) loadChat() }, 3000);
+    </script>
+</body>
+</html>
